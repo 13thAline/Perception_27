@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #171413; --crimson: #591d20; --vermilion: #b84932;
+  --parchment: #d5c5a2; --gold: #c5a45b; --charcoal: #24201c;
+}
+html, body, #root { height: 100%; overflow: hidden; background: var(--obsidian); }
+
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; color: var(--parchment); }
+.scene { position: absolute; inset: 0; }
+.layer { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+.warp:not(.layer) { position: relative; }
+.group { inset: 0; }
+.sky { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 16:9 stage that always covers the viewport; --u is 1% of its width.
+   Anchored right so the samurai is never cropped on narrower screens. */
+.stage { --u: max(1vw, 1.7778svh); position: absolute; right: 0; bottom: 0;
+  width: calc(var(--u) * 100); height: calc(var(--u) * 56.25);
+  /* very wide screens crop the top of the stage; lower the moon by that much */
+  --drop: max(0px, calc(var(--u) * 48.35 - 96svh)); }
+.halo { left: 57%; top: calc(1% + var(--drop)); width: 32%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(213 197 162 / .34), rgb(213 197 162 / .09) 55%, transparent); }
+.moon { left: 66%; top: calc(14% + var(--drop)); width: 14%; }
+.cloud-a { left: 40%; top: calc(-8% + var(--drop)); width: 66%; opacity: .72; }
+.mountains { left: 0; bottom: 0; width: 100%; filter: brightness(.9);
+  mask-image: linear-gradient(to right, transparent, #000 38%); }
+.cloud-b { left: 30%; top: 14%; width: 74%; opacity: .28; }
+.fog { left: 0; width: 100%; }
+.fog-far { bottom: 14%; height: 34%;
+  background: radial-gradient(60% 50% at 66% 55%, rgb(150 136 130 / .38), transparent); }
+.fog-near { bottom: 0; height: 36%;
+  background:
+    radial-gradient(10% 24% at 47% 62%, rgb(92 82 79 / .62), transparent),
+    radial-gradient(55% 55% at 52% 70%, rgb(140 124 118 / .34), transparent); }
+.pagoda { left: 71%; top: 31%; width: 34%; mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+.torii { left: 41%; bottom: 13%; width: 11.5%; filter: brightness(.82);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 95%); }
+.perch { left: 43%; bottom: -3%; width: 60%; aspect-ratio: 1672 / 470; }
+.ridge { left: 0; bottom: 0; width: 100%; mask-image: linear-gradient(to right, transparent, #000 16%); }
+.samurai { left: 24%; bottom: 80.5%; width: 43.8%; aspect-ratio: 1382 / 1269; }
+/* contact shadows under the two sandals */
+.samurai::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(6.5% 2.2% at 40% 99.2%, rgb(0 0 0 / .9), transparent),
+  radial-gradient(8.5% 2.4% at 68% 99.6%, rgb(0 0 0 / .9), transparent),
+  radial-gradient(30% 4.5% at 55% 99%, rgb(0 0 0 / .5), transparent); }
+.samurai .body { filter: drop-shadow(0 0 8px rgb(213 197 162 / .28)); }
+.samurai .body, .samurai .cloak { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* intro mist; sizes are % of the samurai box, each wisp centred on a band of his body */
+.samurai .mist { position: absolute; inset: 0; opacity: 0; }
+.samurai .wisp { position: absolute; max-width: none; filter: brightness(1.35); }
+.samurai .w1 { width: 380%; left: -140%; top: -62%; }
+.samurai .w2 { width: 320%; left: -110%; top: -16%; scale: 1 -1; }
+.samurai .w3 { width: 260%; left: -80%; top: -50%; opacity: .4; }
+.warp > img { display: block; width: 100%; height: 100%; }
+.warp > canvas { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; }
+.grass.warp { aspect-ratio: 1916 / 468; mask-image: linear-gradient(to right, transparent, #000 9%, #000 84%, transparent); }
+.branch.warp { aspect-ratio: 1614 / 800; }
+.leaves { inset: 0; width: 100%; height: 100%; }
+
+.shade { inset: 0; background:
+  linear-gradient(to right, rgb(10 8 8 / .86), rgb(10 8 8 / .5) 34%, transparent 58%),
+  linear-gradient(to top, rgb(10 8 8 / .72), transparent 26%); }
+
+.grass { bottom: -2svh; width: max(52vw, 70svh); }
+.grass-left { left: -4vw; }
+.grass-right { right: -22vw; opacity: .95; }
+
+.torch { aspect-ratio: 658 / 1336; }
+.torch .light { position: absolute; inset: 0; }
+.torch img { position: relative; width: 100%; }
+.torch .glow { position: absolute; left: -90%; top: -14%; width: 280%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(240 130 50 / .38), rgb(184 73 50 / .12) 55%, transparent); }
+.torch .flame { position: absolute; left: 31%; top: 22%; width: 38%; height: 14%;
+  background: radial-gradient(ellipse at 50% 70%, #ffe2a0, #f08a35 45%, #6a2010 100%); }
+.torch-left { left: 1vw; bottom: 0; height: 24svh; }
+.torch-right { right: 3vw; bottom: 7svh; height: 19svh; }
+
+.branch { left: -3vw; top: -8svh; width: min(42vw, 74svh); }
+
+.copy { position: absolute; z-index: 1; left: 8.5vw; top: 52%; translate: 0 -50%;
+  text-transform: uppercase; font-family: "Cormorant Garamond", serif;
+  text-shadow: 0 2px 18px rgb(0 0 0 / .8); }
+.headline { font-weight: 500; font-size: min(2.2vw, 3.9svh); letter-spacing: .42em; margin-bottom: 1.6svh; }
+.headline span { color: var(--vermilion); }
+.wordmark { font-weight: 600; font-size: min(5.9vw, 10.5svh); line-height: 1; letter-spacing: .13em; }
+.subtitle { font-size: min(1.28vw, 2.3svh); letter-spacing: .38em; margin-top: 1.4svh; }
+.tagline { font-family: Manrope, sans-serif; font-size: max(11px, min(.85vw, 1.5svh)); letter-spacing: .3em;
+  margin-top: 4.5svh; padding-top: 2.4svh; position: relative; }
+.tagline::before { content: ""; position: absolute; top: 0; left: 0; width: 4.5em; height: 1px; background: var(--gold); }
+.soon { color: var(--gold); font-size: min(1.55vw, 2.7svh); letter-spacing: .6em; margin-top: 5svh; }
+.place { font-family: Manrope, sans-serif; font-size: max(10px, min(.74vw, 1.3svh)); letter-spacing: .34em;
+  margin-top: 1.2svh; opacity: .75; }
+
+/* Shown only while the intro plays. Click or any key also skips. */
+.skip { position: absolute; z-index: 2; right: 2.5vw; bottom: 2.5svh; padding: .9em 1.1em;
+  font-family: Manrope, sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--parchment); opacity: .55; cursor: pointer; transition: opacity .3s, color .3s;
+  animation: skip-in .8s .6s backwards; }
+.skip:hover, .skip:focus-visible { opacity: 1; color: var(--gold); }
+.skip:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.skip.is-gone { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+@keyframes skip-in { from { opacity: 0; } }
+
+/* Portrait: copy on top, scene composed for a tall frame underneath. */
+@media (orientation: portrait) {
+  .stage { --u: 1svh; width: 100vw; height: 100svh;
+    --range: min(190vw, 100svh); --disc: min(44vw, 24svh);
+    --moon-top: calc(92svh - var(--range) * .396 - var(--disc) * .4); }
+  .halo { left: calc(69vw - var(--disc)); top: calc(var(--moon-top) - var(--disc) * .5); width: calc(var(--disc) * 2); }
+  .moon { left: calc(69vw - var(--disc) * .5); top: var(--moon-top); width: var(--disc); }
+  .cloud-a { left: -10%; top: 36%; width: 150vw; }
+  .mountains { width: var(--range); left: calc(120vw - var(--range)); bottom: 8%; mask-image: none; }
+  .cloud-b { left: -20%; top: 46%; width: 150vw; }
+  .pagoda { left: 58%; top: auto; bottom: 22%; width: 66vw; }
+  .torii { left: 5%; bottom: 17%; width: 27vw; }
+  .perch { left: -12vw; width: 135vw; bottom: 0; }
+  .ridge { mask-image: none; }
+  /* feet stay on the rock; height is capped so he never climbs into the text */
+  .samurai { --s: min(79.6vw, calc((50svh - 30.6vw) * 1.09)); width: var(--s); left: calc(68.9vw - var(--s) * .543); }
+  .fog-near { background:
+    radial-gradient(24% 16% at 19% 52%, rgb(92 82 79 / .62), transparent),
+    radial-gradient(55% 55% at 52% 70%, rgb(140 124 118 / .34), transparent); }
+  .shade { background: linear-gradient(to bottom, rgb(10 8 8 / .82), rgb(10 8 8 / .45) 36%, transparent 52%),
+    linear-gradient(to top, rgb(10 8 8 / .65), transparent 18%); }
+  .grass { width: 120vw; bottom: -1svh; }
+  .grass-left { left: -30vw; } .grass-right { right: -60vw; }
+  .torch-left { left: 2vw; height: 15svh; }
+  .torch-right { display: none; }
+  .branch { width: 66vw; left: -9vw; top: -2.5svh; }
+  .copy { left: 0; right: 0; top: 11svh; translate: none; text-align: center; padding: 0 5vw; }
+  .headline { font-size: 4.4vw; letter-spacing: .34em; }
+  .wordmark { font-size: 11.4vw; letter-spacing: .09em; margin-right: -.09em; }
+  .subtitle { font-size: 3.1vw; letter-spacing: .24em; }
+  .tagline { font-size: max(9px, 2.5vw); letter-spacing: .2em; margin-top: 2.4svh; padding-top: 1.8svh; }
+  .tagline::before { left: 50%; translate: -50% 0; }
+  .soon { font-size: 4vw; margin-top: 2.6svh; }
+  .place { font-size: max(9px, 2.4vw); }
+}
+
+/* tablets and short phones: lift the copy so it clears the moon */
+@media (orientation: portrait) and (min-aspect-ratio: 11/20) {
+  .copy { top: 6svh; }
+}
