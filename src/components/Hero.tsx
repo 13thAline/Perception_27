@@ -75,11 +75,11 @@ export default function Hero() {
 
       <section className="copy">
         <p className="headline">The future <span>awaits.</span></p>
-        {/* letters are split so the intro can bring them into focus one by one */}
-        <h1 className="wordmark" aria-label="Perception">
-          {[...'Perception'].map((c, i) => <span key={i} aria-hidden="true">{c}</span>)}
+        {/* festival logo, recoloured for the dark scene by scripts/process_wordmark.py */}
+        <h1 className="wordmark">
+          <img src={asset('wordmark.webp')} alt="Perception" width={2087} height={339} draggable={false} />
         </h1>
-        <p className="subtitle">Annual Technology Festival · 2027</p>
+        <p className="subtitle">Annual Technical Fest · 2027</p>
         <p className="tagline">Ancient spirit. Future technology.</p>
         <p className="soon">Coming soon</p>
         <p className="place">OUTR · Bhubaneswar</p>

@@ -80,8 +80,10 @@ export function playIntro(root: HTMLElement, { skipButton, scatterLeaves }: Opti
   tl.fromTo(q('.headline'),
     { clipPath: 'inset(-50% 100% -50% 0%)', opacity: 0 },
     { clipPath: 'inset(-50% -5% -50% 0%)', opacity: 1, duration: 1.1, ease: 'power2.out' }, 4.1)
-  // 5. wordmark letters come into focus one by one, left to right
-  tl.from(q('.wordmark span'), { opacity: 0, filter: 'blur(10px)', duration: 1.2, ease: 'power2.out', stagger: 0.08 }, 4.6)
+  // 5. logo comes into focus while a soft-edged wipe uncovers it left to right
+  tl.fromTo(q('.wordmark'),
+    { clipPath: 'inset(-40% 100% -40% 0%)', opacity: 0, filter: 'blur(12px)' },
+    { clipPath: 'inset(-40% -5% -40% 0%)', opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power2.inOut' }, 4.6)
   fade('.subtitle', 5.3, 0.9)
   fade('.tagline', 5.55, 0.9)
   fade('.soon', 5.8, 0.9)

@@ -83,7 +83,10 @@ html, body, #root { height: 100%; overflow: hidden; background: var(--obsidian);
   text-shadow: 0 2px 18px rgb(0 0 0 / .8); }
 .headline { font-weight: 500; font-size: min(2.2vw, 3.9svh); letter-spacing: .42em; margin-bottom: 1.6svh; }
 .headline span { color: var(--vermilion); }
-.wordmark { font-weight: 600; font-size: min(5.9vw, 10.5svh); line-height: 1; letter-spacing: .13em; }
+/* logo image: the drop-shadows keep its edges clear of the moonlit sky */
+.wordmark { width: min(42vw, 75svh); line-height: 0; }
+.wordmark img { width: 100%; height: auto; user-select: none;
+  filter: drop-shadow(0 2px 14px rgb(0 0 0 / .85)) drop-shadow(0 0 22px rgb(197 164 91 / .16)); }
 .subtitle { font-size: min(1.28vw, 2.3svh); letter-spacing: .38em; margin-top: 1.4svh; }
 .tagline { font-family: Manrope, sans-serif; font-size: max(11px, min(.85vw, 1.5svh)); letter-spacing: .3em;
   margin-top: 4.5svh; padding-top: 2.4svh; position: relative; }
@@ -130,7 +133,7 @@ html, body, #root { height: 100%; overflow: hidden; background: var(--obsidian);
   .branch { width: 66vw; left: -9vw; top: -2.5svh; }
   .copy { left: 0; right: 0; top: 11svh; translate: none; text-align: center; padding: 0 5vw; }
   .headline { font-size: 4.4vw; letter-spacing: .34em; }
-  .wordmark { font-size: 11.4vw; letter-spacing: .09em; margin-right: -.09em; }
+  .wordmark { width: 86vw; margin: 0 auto; }
   .subtitle { font-size: 3.1vw; letter-spacing: .24em; }
   .tagline { font-size: max(9px, 2.5vw); letter-spacing: .2em; margin-top: 2.4svh; padding-top: 1.8svh; }
   .tagline::before { left: 50%; translate: -50% 0; }
